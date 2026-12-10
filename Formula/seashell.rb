@@ -1,9 +1,9 @@
 class Seashell < Formula
   desc "Local meeting capture, transcription, and searchable transcript library"
   homepage "https://github.com/stupart/seashell"
-  url "https://github.com/stupart/seashell/archive/4042673e7d39142c48f05717db73778624d4cc64.tar.gz"
-  version "1.1.0-rc39"
-  sha256 "471ebe22a9ec8e23b1b092dcb0e4b73e8ee4ec224ac7f674b385ad1cf1953b34"
+  url "https://github.com/stupart/seashell/archive/dfb4717446bafd3e5534a1070e91a59fc5040668.tar.gz"
+  version "1.1.0-rc40"
+  sha256 "fc3789dd637e25597640505f3e6301dd7d3c93b995b472eca70a3b0b5f348b17"
   license "MIT"
 
   depends_on "cmake" => :build
@@ -98,7 +98,9 @@ class Seashell < Formula
     ENV["BUN_INSTALL_CACHE_DIR"] = buildpath/"bun-cache"
     system libexec/"runtime/bin/bun", "install", "--frozen-lockfile", "--production"
 
-    libexec.install "src", "scripts", "skills", "templates", "seashell", "package.json", "bun.lock", "node_modules"
+    # tsconfig.json too: bun reads its JSX transform from it, and without it bun chose jsxDEV,
+    # which production React lacks (rc39 crashed on open).
+    libexec.install "src", "scripts", "skills", "templates", "seashell", "package.json", "bun.lock", "tsconfig.json", "node_modules"
     (libexec/"native").install "native/bin"
     (libexec/"whisper.cpp/build/bin").install "whisper.cpp/build/bin/whisper-cli",
                                             "whisper.cpp/build/bin/whisper-server",
