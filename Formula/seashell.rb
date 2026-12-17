@@ -1,9 +1,9 @@
 class Seashell < Formula
   desc "Local meeting capture, transcription, and searchable transcript library"
   homepage "https://github.com/stupart/seashell"
-  url "https://github.com/stupart/seashell/archive/1168cdaac45dbe752010fbe2da34348256f279f8.tar.gz"
-  version "1.1.0-rc43"
-  sha256 "94c523edeac3650560c90b410dc06708ee01deba00bd01a6cfffcc1e627f9cc4"
+  url "https://github.com/stupart/seashell/archive/f96f23bbe0ea808cd7f054faa91b840c7eda42b8.tar.gz"
+  version "1.1.0-rc44"
+  sha256 "a7ccfcf1b8fa36e9efc0093fc13c1a93e495ec036f752a6ab36c9151b136a060"
   license "MIT"
 
   depends_on "cmake" => :build
